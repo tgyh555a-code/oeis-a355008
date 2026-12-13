@@ -1,0 +1,22 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Sigrist.lean SHA256 c8be18b28156fe4162ff88b0aa1fb2b1e626189d318af63a6b1512abddbf5987
+'Sigrist.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.sim_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.certificate' depends on axioms: [propext]
+'Sigrist.masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.gap765' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.eventually_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.no_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.infinite_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.finite_check' depends on axioms: [propext]
+'Sigrist.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.unique_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigrist.absent_from_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Sigrist
+Lean and leanchecker exited with code 0.

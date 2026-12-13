@@ -1,0 +1,106 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,hyperref,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183247}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{grayblue}{HTML}{526677}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={OEIS A355008 的极限与最小缺口}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\sffamily OEIS A355008}
+\fancyhead[R]{\small\color{grayblue}收敛、乘积限制与反例}
+\fancyfoot[C]{\small\color{grayblue}2026 年 12 月 13 日 \quad \thepage}
+\renewcommand{\headrule}{\color{teal}\hrule height .6pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\T}{\mathcal T}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\subhead}[1]{\par\medskip{\large\bfseries\color{teal}#1}\par}
+\begin{document}\color{ink}
+\heading{OEIS A355008 的极限与最小缺口}
+\textbf{结论。}Rémy Sigrist 的 OEIS A355008 猜想两类行按列稳定、其极限集合满足乘积限制，且两极限集合分划正整数。Lean 4 形式化证明了前两项，同时证明分划命题为假。最小缺口是 \(765\)，而 \(765\cdot2^j\) 对所有 \(j\ge0\) 都是缺口。
+
+\subhead{定义与结论}
+令 \(T_0=\varnothing,T_1=\{1\}\)。对 \(n\ge2\)，\(T_n\) 是最小的 \(n\) 个正整数，且这些整数不在乘积集合
+\[
+T_{n-2}T_{n-1}=\{ab:a\in T_{n-2},\ b\in T_{n-1}\}.
+\]
+定义
+\[
+\R=\{x\ge1:x\in T_{3x}\},\qquad
+\Sset=\{x\ge1:x\in T_{3x+1}\}.
+\]
+对 \(x\ge2\)，记
+\[
+P(x)\iff\exists a,b\ge2,\ ab=x,\ a\in\R,\ b\in\Sset,\quad
+Q(x)\iff\exists a,b\ge2,\ ab=x,\ a,b\in\Sset.
+\]
+已证明
+\begin{enumerate}
+\item 当 \(k\ge x\) 时，\(x\in T_{3k}\iff x\in\R\)，且
+\(x\in T_{3k+1}\iff x\in T_{3k+2}\iff x\in\Sset\)。
+\item \(\R\cap\Sset=\varnothing\)，并且若 \(y\in\Sset\)，则
+\(x\in\Sset\Rightarrow xy\notin\R\)，
+\(x\in\R\Rightarrow xy\notin\Sset\)。
+\item \(765\notin\R\cup\Sset\)，这是最小缺口。对所有 \(j\ge0\)，
+\(765\cdot2^j\notin\R\cup\Sset\)。
+\end{enumerate}
+所以原猜想的分划断言为假。
+
+\newpage
+\heading{稳定性与乘积限制}
+若 \(a,b\ge2\) 且 \(ab=x\)，则 \(a+2\le x,b+2\le x\)。真因子严格小于 \(x\)，因此可按 \(x\) 强归纳，先固定所有真因子的行归属。
+
+固定 \(x\ge2\)，记 \(a_k,b_k,c_k\) 分别表示 \(x\) 是否属于
+\(T_{3k},T_{3k+1},T_{3k+2}\)。当真因子都稳定后，将乘积条件中的 \(1\cdot x\) 单独列出，余下分解正是 \(P(x),Q(x)\)，于是
+\[
+b_k=c_k=\neg a_k\land\neg P(x),\qquad
+a_{k+1}=(a_k\lor P(x))\land\neg Q(x).
+\]
+该布尔更新是幂等的，所以三项最终恒定。归纳给出的界为 \(k\ge x\)。\(x=1\) 直接由初始行递推得到周期 \(0,1,1\)。
+
+将稳定值代回，得到
+\[
+\Sset(x)\iff\neg\R(x)\land\neg P(x),\qquad
+\R(x)\iff(\R(x)\lor P(x))\land\neg Q(x).
+\]
+因此两集合不交，且
+\[
+x\notin\R\cup\Sset\iff P(x)\land Q(x).
+\]
+这也给出 OEIS 所列乘积限制。若 \(y\in\Sset\)，假设 \(xy\in\R\)，分解 \(xy=x\cdot y\) 使 \(Q(xy)\) 成立，与 \(\R\) 的稳定方程冲突。若 \(x\in\R,xy\in\Sset\)，同一分解使 \(P(xy)\) 成立，也冲突。含因子 1 的情形由不交性直接处理。
+
+\newpage
+\heading{最小缺口与无穷多个反例}
+有限精确递推给出
+\[
+15\in\R,\qquad 9,51,85,2,7\in\Sset,\qquad 3,5\in\R.
+\]
+于是 \(765=15\cdot51=9\cdot85\)，两种分解分别证明 \(P(765)\) 与 \(Q(765)\)。缺口判据遂得 \(765\notin\R\cup\Sset\)。
+
+若 \(p\in\Sset\) 为素数，欧几里得引理和乘积限制推出
+\[
+\R(px)\iff\R(x),\qquad \Sset(px)\iff\Sset(x).
+\]
+故乘以 \(p\) 保持缺口。特别地，乘以 \(2\) 保持缺口，因此所有 \(765\cdot2^j\) 均缺失，且这些缺口无界。
+
+为证明最小性，设 \(m<765\) 是最小缺口。由乘以 \(2\) 或 \(7\) 保持缺口，\(2\nmid m\) 且 \(7\nmid m\)。任何 \(\Sset\) 中并整除 \(m\) 的因子至少为 \(9\)，因为 \(2,4,6,8\) 被 2 整除，7 已排除，而 3 和 5 属于 \(\R\)，与 \(\Sset\) 不交。
+
+写 \(m=cd=ab\)，其中 \(c\in\R\)，且 \(d,a,b\in\Sset\)，各因子至少为 2。若 \(c<9\)，则 \(c=3\) 或 5，为素数。由 \(c\mid ab\)，不妨令 \(a=cu\)。乘积限制给出 \(u\notin\Sset\)。因 \(u<m\) 且 \(m\) 最小，必有 \(u\in\R\)。但 \(ub=d\)、\(b,d\in\Sset\)，这又违反乘积限制。故四个因子都至少为 9。若 \(m<765\)，它们都不超过 85。
+
+Lean 用有限位掩码证书精确检查了所有 \(a,b\le85\)，排除小于 765 的 \(\Sset\times\Sset\) 与 \(\R\times\Sset\) 乘积分解交叠。检查由 Lean 内核计算验证，因此不存在更小缺口。
+
+\newpage
+\heading{形式化与公开记录复核}
+\textbf{形式化。}随包的 \texttt{Sigrist.lean} 证明了按列收敛、两项乘积限制、缺口判据、765 的最小性及无穷多个缺口。使用 Lean 4.36.0 和标准库，完整编译并由 \texttt{leanchecker} 内核重放。证明没有额外公理、\texttt{sorry} 或 \texttt{native\_decide}。
+
+\textbf{独立复算。}脚本 \texttt{audit.py} 直接模拟 \(T_0\) 至 \(T_{2297}\)，并将前 141 行的 10,011 项与 OEIS b-file 逐项比较，完全一致。它还复核 \(x\le765\) 的稳定行成员和有限乘积条件。普遍结论以 Lean 证明为准。
+
+\textbf{文献检索。}截至 2026 年 12 月 13 日 18:40（上海时间），OEIS 的公开猜想列表仍列出 A355008。arXiv 对 12 月 11—13 日提交日期和精确编号的查询返回零项。GitHub 精确编号近期提交及仓库搜索返回零项，DataCite 的对应日期查询与 Crossref 记录查询也无匹配。最新 GitHub 议题请求超时；OpenAlex 与 Zenodo 请求分别被限流或拒绝，因此不能视为零结果。检索仅覆盖列明的公开索引，无法证明不存在未索引稿件，也不主张首证。
+
+\subhead{来源}
+原猜想由 Rémy Sigrist 收录于 \href{https://oeis.org/A355008}{OEIS A355008}，第 18 版标记日期为 2022 年 6 月 18 日。数值数据取自该条目 b-file。查询网址、状态和时间戳见 \texttt{search-report.md}。此处将原猜想与本证明区分，引用不表示原作者参与或认可。
+
+\end{document}
+
